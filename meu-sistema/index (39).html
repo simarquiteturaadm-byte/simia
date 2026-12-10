@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SIMIA — Sistema em reprogramação para 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0E0F12; color: #ECEDEF; font-family: Inter, system-ui, sans-serif; }
+  .display { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+  .page { min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header, footer { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 28px clamp(20px, 5vw, 72px); }
+  header { border-bottom: 1px solid #23252B; }
+  footer { padding-top: 24px; padding-bottom: 24px; border-top: 1px solid #23252B; font-size: 13px; color: #8A8F99; }
+  .brand { font-size: 20px; letter-spacing: 0.02em; }
+  .pill { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid #3A3D45; border-radius: 999px; font-size: 13px; font-weight: 500; color: #C9CCD2; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #F5B841; animation: blink 2s steps(1) infinite; }
+  @keyframes blink { 50% { background: #6B5320; } }
+  main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .left { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .right { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .eyebrow { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F5B841; }
+  h1 { margin: 0; font-size: clamp(40px, 5.5vw, 72px); line-height: 1.02; letter-spacing: -0.02em; }
+  .lead { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: #B4B8C0; }
+  .status { max-width: 560px; border: 1px solid #23252B; border-radius: 12px; overflow: hidden; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
+  .row + .row { border-top: 1px solid #23252B; background: #17191E; }
+  .row .name { font-size: 18px; }
+  .old { color: #8A8F99; text-decoration: line-through; }
+  .tag { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .tag.off { color: #B4B8C0; background: #23252B; }
+  .tag.on { color: #0E0F12; background: #F5B841; }
+  .btn { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; background: #F5B841; color: #0E0F12; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; align-self: flex-start; }
+  .btn:hover { background: #FFD27A; }
+  .big { font-size: clamp(120px, 17vw, 240px); line-height: 0.85; letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 2px #F5B841; }
+  .label { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8F99; }
+  .count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .unit { background: #17191E; border: 1px solid #23252B; border-radius: 12px; padding: 18px 8px; text-align: center; }
+  .unit .num { font-size: clamp(28px, 3vw, 40px); font-variant-numeric: tabular-nums; }
+  .unit .lbl { margin-top: 4px; font-size: 12px; color: #8A8F99; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="display brand">SIMIA</div>
+    <div class="pill"><span class="dot" aria-hidden="true"></span>Sistema indisponível</div>
+  </header>
+
+  <main>
+    <section class="left">
+      <p class="eyebrow">Ciclo 2026 finalizado</p>
+      <h1 class="display">O SIMIA 2026 foi encerrado.</h1>
+      <p class="lead">Este ciclo chegou ao fim e o acesso está temporariamente indisponível. Estamos reprogramando o SIMIA para a nova versão, que entra no ar em 2027.</p>
+
+      <div class="status">
+        <div class="row">
+          <span class="display name old">SIMIA 2026</span>
+          <span class="tag off">Encerrado</span>
+        </div>
+        <div class="row">
+          <span class="display name">SIMIA 2027</span>
+          <span class="tag on">Em reprogramação</span>
+        </div>
+      </div>
+
+      <a class="btn" href="https://www.simia.ia.br" target="_blank" rel="noopener">Visitar o site SIMIA</a>
+    </section>
+
+    <section class="right">
+      <div class="display big" aria-hidden="true">2027</div>
+      <p class="label">Contagem para 2027</p>
+      <div class="count" aria-live="off">
+        <div class="unit"><div class="display num" id="d">0</div><div class="lbl">dias</div></div>
+        <div class="unit"><div class="display num" id="h">00</div><div class="lbl">horas</div></div>
+        <div class="unit"><div class="display num" id="m">00</div><div class="lbl">minutos</div></div>
+        <div class="unit"><div class="display num" id="s">00</div><div class="lbl">segundos</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 SIMIA. Todos os direitos reservados.</span>
+    <span>Obrigado pela paciência.</span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    function tick() {
+      var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      var d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60); s -= m * 60;
+      document.getElementById('d').textContent = d;
+      document.getElementById('h').textContent = p(h);
+      document.getElementById('m').textContent = p(m);
+      document.getElementById('s').textContent = p(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
